@@ -1,0 +1,34 @@
+this is index.html:
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shinigami Beat Maker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/intermediate.css') }}">
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Shinigami Beat Maker</h1>
+        <div class="button-container">
+            {% for sound in sounds %}
+                <button class="sound-button"
+                    data-sound="{{ url_for('static', filename='soundsInt/' + sound) }}"
+                    onclick="playSound('{{ url_for('static', filename='soundsInt/' + sound) }}', this)">
+                </button>
+            {% endfor %}
+
+        </div>
+    </div>
+    <button id="recordButton" onclick="toggleRecording()">
+        <span id="recordIcon">▶</span> <!-- Play arrow by default -->
+    </button>
+    <select id="recordingSelect">
+        <option value="" disabled selected>Select Recording</option>
+    </select>
+    <button class ="play-recording" onclick="playRecording()">Play Recording</button>
+    <button class="stop-all-button" onclick="stopAllMusic()">Stop</button>
+
+</body>
+</html>

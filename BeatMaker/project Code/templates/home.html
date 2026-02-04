@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beat Maker - Home</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/homeStyles.css') }}">
+</head>
+<body>
+    <div class="home-container">
+        <h1>Welcome to Shinigami Beat Maker</h1>
+        <p>Select your difficulty level:</p>
+
+        <!-- Difficulty Level Buttons -->
+        <div class="difficulty-buttons">
+            <a href="{{ url_for('beginner') }}" class="button-link">
+                <button class="large-button">Beginner</button>
+            </a>
+            <a href="{{ url_for('intermediate') }}" class="button-link">
+                <button class="large-button">Intermediate</button>
+            </a>
+            <a href="{{ url_for('advanced') }}" class="button-link">
+                <button class="large-button">Advanced</button>
+            </a>
+        </div>
+
+        <!-- Section for dynamically loading the grid -->
+        <div id="buttonContainer" class="button-container"></div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,98 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-image: url('/static/images/simple.jpg');
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Container for the entire home page */
+.home-container {
+    text-align: center;
+    padding: 20px;
+    background-color: #ffffff;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 12px;
+    width: 90%;
+    max-width: 600px;
+    margin: 20px;
+}
+
+/* Title */
+h1 {
+    font-size: 2.5rem;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+/* Description text */
+p {
+    font-size: 1.2rem;
+    color: #555;
+    margin-bottom: 40px;
+}
+
+/* Difficulty buttons container */
+.difficulty-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Style for the buttons */
+.large-button {
+    font-size: 1.5rem;
+    padding: 15px 25px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    width: 200px;
+    margin: 0 auto;
+}
+
+/* Button hover effect */
+.large-button:hover {
+    background-color: #45a049;
+    transform: translateY(-2px);
+}
+
+/* Button active (clicked) effect */
+.large-button:active {
+    background-color: #388e3c;
+    transform: translateY(0);
+}
+
+/* Button container */
+.button-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .home-container {
+        width: 100%;
+        max-width: 90%;
+    }
+
+    .large-button {
+        width: 100%;
+        font-size: 1.2rem;
+    }
+
+    .difficulty-buttons {
+        gap: 10px;
+    }
+}

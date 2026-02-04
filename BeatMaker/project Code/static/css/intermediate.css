@@ -1,0 +1,323 @@
+/* Reset some default styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-image: url('/static/images/greenbackground.jpg');
+    background-size: cover; 
+    background-position: center center; 
+    background-repeat: no-repeat; 
+    text-align: center;
+    padding: 20px 20px 20px 0; /* Remove left padding (20px 20px 20px 0) */
+    height: 100vh;
+    margin-left: -220px; /* Shift everything left */
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+body::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* Dark overlay */
+    z-index: -1;
+}
+
+/* Style the heading */
+h1 {
+    color: #fff; /* White text on top of background */
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+}
+
+/* Style the button container */
+.button-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 6 buttons per row */
+    gap: 10px;
+    justify-content: center;
+    margin-top: 30px;
+    position: relative; /* Make sure we can position the lines */
+}
+
+/* Add visual lines (horizontal and vertical) */
+.button-container::before, 
+.button-container::after {
+    content: "";
+    position: absolute;
+    background-color: black;
+}
+
+.button-container::before,
+.button-container::after {
+    content: '';
+    position: absolute;
+    background-color: #fff;
+    z-index: 0;  /* Ensure lines are behind the buttons */
+}
+.button-container::before {
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 2px;
+}
+
+/* Vertical Line */
+.button-container::after {
+    top: 0;
+    left: 50%;
+    height: 100%;
+    width: 2px;
+}
+/* Style the individual buttons */
+.sound-button {
+    border: none;
+    padding: 10px;
+    font-size: 1rem;
+    border-radius: 8px; /* Rounded corners */
+    cursor: pointer;
+    transition: background-color 0.3s, box-shadow 0.3s;
+    width: 100%; /* Make the buttons take up the full width of their grid cell */
+    aspect-ratio: 8 / 5; /* Set the aspect ratio to 8/5 (height is 5/8 of the width) */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #ccc; /* Default button color */
+
+}
+
+/* Remove the text inside buttons by making it visually empty */
+.sound-button::before {
+    content: '';
+    width: 100%;
+    height: 100%;
+}
+
+/* Change the button color on hover */
+.sound-button:hover {
+    opacity: 0.8;
+}
+.sound-button.playing {
+    transform: scale(1.1); /* Make the button grow */
+    transition: transform 0.2s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.8), 0 0 20px rgba(0, 255, 255, 0.6), 0 0 30px rgba(0, 255, 255, 0.4); /* Neon glow */
+    background-color: #00ffcc; /* Neon color (you can adjust this) */
+}
+
+.stop-all-button {
+    position: absolute;
+    top: 60%; /* Adjust as needed */
+    right: 9%; /* Adjust as needed */
+    transform: translateY(-50%); /* Offset it vertically to center it */
+    padding: 10px 20px; /* Same padding as recordButton */
+    font-size: 1.5rem; /* Same font size as recordButton */
+    border-radius: 8px; /* Same border-radius */
+    cursor: pointer;
+    background-color: red; /* Red color for Stop button */
+    color: white;
+    border: none;
+    transition: background-color 0.3s, transform 0.3s, box-shadow 0.3s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 150px; /* Same width as recordButton */
+    height: 60px; /* Same height as recordButton */
+    box-shadow: 0 0 10px rgba(255, 0, 0, 0.7), 0 0 20px rgba(255, 0, 0, 0.5); /* Glowing effect */
+}
+
+/* Hover effect */
+.stop-all-button:hover {
+    background-color: darkred;
+    box-shadow: 0 0 15px rgba(255, 0, 0, 1), 0 0 25px rgba(255, 0, 0, 0.8); /* Stronger glow on hover */
+}
+
+
+/* Style the Record button */
+#recordButton {
+    position: absolute; /* Positioning it absolutely */
+    top: 30%; /* Move it vertically to the center */
+    right: 9%; /* Move it slightly from the right edge */
+    transform: translateY(-50%); /* Offset it vertically by half of its height to center it */
+    padding: 15px 30px; /* Consistent padding for both states */
+    font-size: 2rem; /* Increase font size for visibility */
+    border-radius: 8px;
+    cursor: pointer;
+    background-color: green; /* Green when recording is stopped */
+    color: white;
+    border: none;
+    transition: background-color 0.3s, transform 0.3s, box-shadow 0.3s; /* Added box-shadow for glow effect */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 0 10px rgba(0, 255, 0, 0.7), 0 0 20px rgba(0, 255, 0, 0.5), 0 0 30px rgba(0, 255, 0, 0.3); /* Neon green glow by default */
+    min-width: 150px; /* Ensure button doesn't shrink */
+    height: 60px; /* Set a consistent height */
+}
+
+/* Hover effect when not recording (green state) */
+#recordButton:hover {
+    background-color: #45a049; /* Darker green when hovered */
+    box-shadow: 0 0 25px rgba(0, 255, 0, 1), 0 0 40px rgba(0, 255, 0, 0.8); /* Stronger neon green glow */
+}
+
+/* Hover effect when recording (red state) */
+#recordButton.red:hover {
+    background-color: darkred; /* Darker red when hovered */
+    box-shadow: 0 0 25px rgba(255, 0, 0, 1), 0 0 40px rgba(255, 0, 0, 0.8); /* Stronger neon red glow */
+}
+
+/* Change glow and background when in red (recording state) */
+#recordButton.red {
+    background-color: red; /* Red when recording */
+    box-shadow: 0 0 10px rgba(255, 0, 0, 0.7), 0 0 20px rgba(255, 0, 0, 0.5), 0 0 30px rgba(255, 0, 0, 0.3); /* Neon red glow */
+}
+
+/* Adjust icon size and alignment */
+#recordButton span {
+    font-size: 2.5rem; /* Make the icon bigger to fit better */
+    display: flex;
+    align-items: center; /* Center vertically */
+    justify-content: center; /* Center horizontally */
+}
+
+/* Add the stop square icon when recording */
+#recordButton.red::before {
+    content: '■'; /* The stop square icon */
+    font-size: 3.5rem; /* Make sure the stop icon size is consistent with the play icon */
+    display: block;
+    text-align: center;
+    width: 100%;
+    line-height: 1; /* Ensures the square icon is vertically centered */
+    position: relative; /* Allows manual adjustments */
+    bottom: 5px; /* Move the stop icon down by 2px (adjust as needed) */
+    left: 0; /* Center horizontally (you can adjust this if needed) */
+}
+
+/* Make sure the play arrow is displayed when not recording */
+#recordButton span {
+    content: '▶'; /* Play arrow when not recording */
+}
+
+/* Remove play arrow when the stop square is displayed */
+#recordButton.red span {
+    display: none;
+}
+
+
+
+#recordingSelect {
+    position: absolute;
+    top: 40%; /* Adjust to where you want it vertically */
+    right: 3%; /* Move it to the left */
+    transform: translateY(-50%);
+    padding: 10px 20px;
+    font-size: 1.5rem;
+    border-radius: 8px;
+    cursor: pointer;
+    background-color: #4CAF50; /* Example color */
+    color: white;
+    border: none;
+    transition: background-color 0.3s, transform 0.3s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 250px;
+}
+#recordingSelect option:disabled {
+    display: none; /* Hide the disabled option */
+}
+
+#recordingSelect:invalid {
+    color: gray; /* You can style it to look like a placeholder */
+}
+
+.play-recording {
+    position: absolute;
+    top: 50%; /* Adjust position as needed */
+    right: 3%; /* Move to the left */
+    transform: translateY(-50%);
+    padding: 10px 20px;
+    font-size: 1.5rem;
+    border-radius: 8px;
+    cursor: pointer;
+    background-color: #4CAF50; /* Example color */
+    color: white;
+    border: none;
+    transition: background-color 0.3s, transform 0.3s;
+    display: inline-flex;
+    align-items: left;
+    justify-content: left;
+    gap: 8px;
+    width: 250px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.play-recording.clicked {
+    box-shadow: 0 0 15px rgba(0, 255, 255, 1), 0 0 20px rgba(0, 255, 255, 0.8); /* Neon glow effect */
+}
+
+
+/* Color each group */
+.button-container .sound-button:nth-child(1),
+.button-container .sound-button:nth-child(2),
+.button-container .sound-button:nth-child(5),
+.button-container .sound-button:nth-child(6) {
+    background-color: purple;
+}
+
+.button-container .sound-button:nth-child(3),
+.button-container .sound-button:nth-child(4),
+.button-container .sound-button:nth-child(7),
+.button-container .sound-button:nth-child(8) {
+    background-color: orange;
+}
+
+.button-container .sound-button:nth-child(9),
+.button-container .sound-button:nth-child(10),
+.button-container .sound-button:nth-child(13),
+.button-container .sound-button:nth-child(14){
+    background-color: blue;
+}
+
+.button-container .sound-button:nth-child(11),
+.button-container .sound-button:nth-child(12),
+.button-container .sound-button:nth-child(15),
+.button-container .sound-button:nth-child(16) {
+    background-color: green;
+}
+
+/* Add responsive styles */
+@media (max-width: 1000px) {
+    .button-container {
+        grid-template-columns: repeat(5, 1fr); /* 5 buttons per row on medium screens */
+    }
+}
+
+@media (max-width: 800px) {
+    .button-container {
+        grid-template-columns: repeat(4, 1fr); /* 4 buttons per row on smaller screens */
+    }
+}
+
+@media (max-width: 600px) {
+    .button-container {
+        grid-template-columns: repeat(3, 1fr); /* 3 buttons per row on mobile screens */
+    }
+
+    .sound-button {
+        width: 100%; /* Buttons take full width on small screens */
+        font-size: 1rem;
+    }
+}
